@@ -6,143 +6,207 @@
 <title>AI Sales Automation Vision — MJ</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; padding: 2rem 1.5rem; max-width: 780px; margin: 0 auto; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #111; padding: 2rem 1.5rem; max-width: 800px; margin: 0 auto; }
   .meta { font-size: 12px; color: #888; margin-bottom: 1.5rem; }
-  svg { width: 100%; height: auto; display: block; }
-  .node { cursor: pointer; }
-  .node:hover rect, .node:hover ellipse { opacity: 0.85; }
-  .tooltip { position: absolute; background: #1a1a1a; color: #fff; font-size: 12px; padding: 8px 12px; border-radius: 8px; max-width: 260px; line-height: 1.5; pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 10; }
-  .legend { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 1rem; font-size: 12px; color: #555; }
-  .legend-item { display: flex; align-items: center; gap: 6px; }
-  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  .sources { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 0; }
+  .source-card { background: #F1EFE8; border: 0.5px solid #B4B2A9; border-radius: 8px; padding: 10px 12px; text-align: center; cursor: pointer; transition: opacity 0.15s; }
+  .source-card:hover { opacity: 0.8; }
+  .source-title { font-size: 13px; font-weight: 500; color: #444441; }
+  .source-sub { font-size: 11px; color: #5F5E5A; margin-top: 2px; }
+
+  .connector { display: flex; flex-direction: column; align-items: center; padding: 6px 0; gap: 2px; }
+  .conn-label { font-size: 11px; color: #aaa; }
+  .arrow-down { width: 1px; height: 20px; background: #ccc; position: relative; }
+  .arrow-down::after { content: ''; position: absolute; bottom: -5px; left: -4px; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid #ccc; }
+
+  .claude-box { background: #EEEDFE; border: 0.5px solid #AFA9EC; border-radius: 10px; padding: 14px 20px; text-align: center; margin-bottom: 0; }
+  .claude-title { font-size: 15px; font-weight: 500; color: #3C3489; }
+  .claude-sub { font-size: 12px; color: #534AB7; margin-top: 3px; }
+
+  .uc-card { border-radius: 10px; padding: 18px 20px; margin-bottom: 0; cursor: pointer; transition: opacity 0.15s; display: flex; gap: 16px; align-items: stretch; }
+  .uc-card:hover { opacity: 0.92; }
+  .uc-body { flex: 1; min-width: 0; }
+  .uc-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .uc-detail { font-size: 12px; line-height: 1.6; margin-bottom: 4px; }
+  .uc-current { font-size: 11px; opacity: 0.75; margin-top: 4px; }
+  .uc-stat { flex-shrink: 0; width: 148px; border-radius: 8px; padding: 12px 10px; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+  .stat-label-top { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
+  .stat-num { font-size: 22px; font-weight: 500; line-height: 1.1; }
+  .stat-label-bot { font-size: 10px; opacity: 0.7; margin-top: 2px; }
+
+  .uc1 { background: #E1F5EE; border: 0.5px solid #0F6E56; }
+  .uc1 .uc-title { color: #085041; }
+  .uc1 .uc-detail { color: #0F6E56; }
+  .uc1 .uc-stat { background: rgba(8,80,65,0.12); border: 0.5px solid rgba(8,80,65,0.2); color: #085041; }
+
+  .uc2 { background: #E6F1FB; border: 0.5px solid #185FA5; }
+  .uc2 .uc-title { color: #0C447C; }
+  .uc2 .uc-detail { color: #185FA5; }
+  .uc2 .uc-stat { background: rgba(24,95,165,0.1); border: 0.5px solid rgba(24,95,165,0.2); color: #0C447C; }
+
+  .uc3 { background: #FAEEDA; border: 0.5px solid #854F0B; }
+  .uc3 .uc-title { color: #633806; }
+  .uc3 .uc-detail { color: #854F0B; }
+  .uc3 .uc-stat { background: rgba(133,79,11,0.1); border: 0.5px solid rgba(133,79,11,0.2); color: #633806; }
+
+  .uc4 { background: #FAECE7; border: 0.5px solid #993C1D; }
+  .uc4 .uc-title { color: #712B13; }
+  .uc4 .uc-detail { color: #993C1D; }
+  .uc4 .uc-stat { background: rgba(153,60,29,0.1); border: 0.5px solid rgba(153,60,29,0.2); color: #712B13; }
+
+  .global-bar { background: #EEEDFE; border: 0.5px solid #AFA9EC; border-radius: 10px; padding: 16px 20px; text-align: center; }
+  .global-title { font-size: 14px; font-weight: 500; color: #3C3489; margin-bottom: 4px; }
+  .global-sub { font-size: 12px; color: #534AB7; }
+
+  .footer-note { font-size: 11px; color: #aaa; text-align: center; padding-top: 6px; line-height: 1.6; }
+
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 1rem; font-size: 11px; color: #666; justify-content: center; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+  .tooltip { position: fixed; background: #1a1a1a; color: #fff; font-size: 12px; padding: 8px 12px; border-radius: 8px; max-width: 280px; line-height: 1.5; pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 100; }
+
+  .flow { display: flex; flex-direction: column; gap: 8px; }
+  .arrow-connector { display: flex; justify-content: center; padding: 2px 0; }
+  .arrow-connector svg { display: block; }
+
   @media print {
-    body { padding: 0; }
     .tooltip { display: none; }
+    body { padding: 1rem; }
   }
 </style>
 </head>
 <body>
 
-<p class="meta">AI Sales Automation — Miriam John (MJ) · miriam_john@intuit.com · Intuit Mailchimp · March 2026</p>
+<p class="meta">AI Sales Automation Vision · Miriam John (MJ) · miriam_john@intuit.com · Intuit Mailchimp · March 2026</p>
 
 <div id="tooltip" class="tooltip"></div>
 
-<svg viewBox="0 0 680 920" xmlns="http://www.w3.org/2000/svg">
-<defs>
-  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </marker>
-</defs>
+<div class="flow">
 
-<!-- DATA SOURCES -->
-<g class="node" data-tip="Gong API — read-only. Pulls call transcripts to feed proposal drafting, follow-up emails, and win/loss analysis." >
-  <rect x="40" y="40" width="120" height="48" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
-  <text font-family="-apple-system,sans-serif" font-size="14" font-weight="500" fill="#444441" x="100" y="60" text-anchor="middle" dominant-baseline="central">Gong</text>
-  <text font-family="-apple-system,sans-serif" font-size="12" fill="#5F5E5A" x="100" y="76" text-anchor="middle" dominant-baseline="central">Call transcripts</text>
-</g>
+  <!-- Data sources -->
+  <div class="sources">
+    <div class="source-card" data-tip="Gong — read-only API. Pulls call transcripts for proposal drafting, follow-up emails, and win/loss analysis.">
+      <div class="source-title">Gong</div>
+      <div class="source-sub">Call transcripts</div>
+    </div>
+    <div class="source-card" data-tip="Zoom — read-only OAuth. Pulls recording transcripts where Gong isn't used, ensuring full call coverage.">
+      <div class="source-title">Zoom</div>
+      <div class="source-sub">Recording transcripts</div>
+    </div>
+    <div class="source-card" data-tip="Salesforce — read-only Connected App. Pulls opportunities, accounts, deal stages, and closed-won data.">
+      <div class="source-title">Salesforce</div>
+      <div class="source-sub">Deals &amp; accounts</div>
+    </div>
+    <div class="source-card" data-tip="Gmail — existing integration. Combines email threads with call transcripts for richer follow-up drafting.">
+      <div class="source-title">Gmail</div>
+      <div class="source-sub">Email threads</div>
+    </div>
+  </div>
 
-<g class="node" data-tip="Zoom API — read-only. Pulls recording transcripts where Gong isn't used, ensuring full call coverage.">
-  <rect x="180" y="40" width="120" height="48" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
-  <text font-family="-apple-system,sans-serif" font-size="14" font-weight="500" fill="#444441" x="240" y="60" text-anchor="middle" dominant-baseline="central">Zoom</text>
-  <text font-family="-apple-system,sans-serif" font-size="12" fill="#5F5E5A" x="240" y="76" text-anchor="middle" dominant-baseline="central">Recording transcripts</text>
-</g>
+  <div class="connector">
+    <div class="conn-label">read-only API access</div>
+    <svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#ccc" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#ccc"/></svg>
+  </div>
 
-<g class="node" data-tip="Salesforce API — read-only. Pulls opportunities, accounts, deal stages, and closed-won data for analytics and outbound targeting.">
-  <rect x="320" y="40" width="120" height="48" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
-  <text font-family="-apple-system,sans-serif" font-size="14" font-weight="500" fill="#444441" x="380" y="60" text-anchor="middle" dominant-baseline="central">Salesforce</text>
-  <text font-family="-apple-system,sans-serif" font-size="12" fill="#5F5E5A" x="380" y="76" text-anchor="middle" dominant-baseline="central">Deals &amp; accounts</text>
-</g>
+  <!-- Claude engine -->
+  <div class="claude-box" data-tip="Claude AI engine runs entirely on MJ's laptop. No new servers, no new data storage. All data stays within Intuit-approved systems.">
+    <div class="claude-title">Claude AI engine</div>
+    <div class="claude-sub">MJ's laptop — no new infrastructure</div>
+  </div>
 
-<g class="node" data-tip="Gmail — existing integration. Pulls email threads to combine with call transcripts for richer follow-up drafting.">
-  <rect x="460" y="40" width="120" height="48" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
-  <text font-family="-apple-system,sans-serif" font-size="14" font-weight="500" fill="#444441" x="520" y="60" text-anchor="middle" dominant-baseline="central">Gmail</text>
-  <text font-family="-apple-system,sans-serif" font-size="12" fill="#5F5E5A" x="520" y="76" text-anchor="middle" dominant-baseline="central">Email threads</text>
-</g>
+  <div class="arrow-connector">
+    <svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#534AB7" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#534AB7"/></svg>
+  </div>
 
-<!-- Arrows to Claude -->
-<line x1="100" y1="88" x2="290" y2="152" stroke="#888780" stroke-width="1" marker-end="url(#arrow)" fill="none"/>
-<line x1="240" y1="88" x2="300" y2="152" stroke="#888780" stroke-width="1" marker-end="url(#arrow)" fill="none"/>
-<line x1="380" y1="88" x2="340" y2="152" stroke="#888780" stroke-width="1" marker-end="url(#arrow)" fill="none"/>
-<line x1="520" y1="88" x2="360" y2="152" stroke="#888780" stroke-width="1" marker-end="url(#arrow)" fill="none"/>
-<text font-family="-apple-system,sans-serif" font-size="11" fill="#888" x="330" y="128" text-anchor="middle">read-only API access</text>
+  <!-- UC1 -->
+  <div class="uc-card uc1" data-tip="Use Case 1: Full inbound deal cycle automation. Follow-ups drafted in under 2 min from Gong transcripts. Proposals in under 5 min. Meeting prep auto-briefed from prior calls and emails. CRM activity auto-logged.">
+    <div class="uc-body">
+      <div class="uc-title">Use case 1 — Inbound deal cycle</div>
+      <div class="uc-detail">Follow-up emails &lt;2 min · Proposals &lt;5 min · Meeting prep auto-briefed · CRM logging automated</div>
+      <div class="uc-current">Currently: 2–4 hrs/proposal + 30–45 min/follow-up → Under 5 min total per deal</div>
+    </div>
+    <div class="uc-stat">
+      <div class="stat-label-top">EMEA · 6 reps</div>
+      <div class="stat-num">66 hrs</div>
+      <div class="stat-label-bot">recovered per week</div>
+    </div>
+  </div>
 
-<!-- CLAUDE ENGINE -->
-<g class="node" data-tip="Claude AI runs locally on MJ's laptop. No new servers, no new data storage. All data stays within existing Intuit-approved systems.">
-  <rect x="220" y="154" width="220" height="52" rx="10" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="0.5"/>
-  <text font-family="-apple-system,sans-serif" font-size="14" font-weight="500" fill="#3C3489" x="330" y="174" text-anchor="middle" dominant-baseline="central">Claude AI engine</text>
-  <text font-family="-apple-system,sans-serif" font-size="12" fill="#534AB7" x="330" y="192" text-anchor="middle" dominant-baseline="central">MJ's laptop — no new infrastructure</text>
-</g>
+  <div class="arrow-connector">
+    <svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#085041" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#085041"/></svg>
+  </div>
 
-<line x1="330" y1="206" x2="330" y2="246" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+  <!-- UC2 -->
+  <div class="uc-card uc2" data-tip="Use Case 2: Pipeline analytics and coaching. Win characteristic modelling from Salesforce data. Deal hot zones by stage and timing. Response time impact on close rate. Rep coaching signals surfaced weekly.">
+    <div class="uc-body">
+      <div class="uc-title">Use case 2 — Pipeline analytics &amp; coaching</div>
+      <div class="uc-detail">Win modelling · Deal hot zones · Response time impact · Rep performance patterns</div>
+      <div class="uc-current">Currently: ad hoc / rarely done → Ongoing, automated from first-party data</div>
+    </div>
+    <div class="uc-stat">
+      <div class="stat-label-top">coaching signals</div>
+      <div class="stat-num">weekly</div>
+      <div class="stat-label-bot">from every deal</div>
+    </div>
+  </div>
 
-<!-- UC1 Inbound -->
-<g class="node" data-tip="Use Case 1: Inbound deal cycle. Follow-up emails in under 2 min. Proposals in under 5 min. Meeting prep auto-briefed. CRM activity auto-logged from transcript.">
-  <rect x="40" y="248" width="580" height="100" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
-  <text font-family="-apple-system,sans-serif" font-size="14" font-weight="500" fill="#085041" x="64" y="274" dominant-baseline="central">Use case 1 — Inbound deal cycle</text>
-  <text font-family="-apple-system,sans-serif" font-size="12" fill="#0F6E56" x="64" y="294" dominant-baseline="central">Follow-up emails &lt;2 min · Proposals &lt;5 min · Meeting prep auto-briefed · CRM logging automated</text>
-  <text font-family="-apple-system,sans-serif" font-size="12" fill="#0F6E56" x="64" y="312" dominant-baseline="central">Currently: 2–4 hrs/proposal + 30–45 min/follow-up → Under 5 min total per deal</text>
-  <rect x="440" y="262" width="162" height="70" rx="8" fill="#085041" opacity="0.15" stroke="#085041" stroke-width="0.5"/>
-  <text font-family="-apple-system,sans-serif" font-size="11" fill="#085041" x="521" y="281" text-anchor="middle" dominant-baseline="central">EMEA 6 reps</text>
-  <text font-family="-apple-system,sans-serif" font-size="18" font-weight="500" fill="#085041" x="521" y="302" text-anchor="middle" dominant-baseline="central">66 hrs/week</text>
-  <text font-family="-apple-system,sans-serif" font-size="11" fill="#085041" x="521" y="321" text-anchor="middle" dominant-baseline="central">recovered</text>
-</g>
+  <div class="arrow-connector">
+    <svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#185FA5" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#185FA5"/></svg>
+  </div>
 
-<line x1="330" y1="348" x2="330" y2="380" stroke="#085041" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+  <!-- UC3 -->
+  <div class="uc-card uc3" data-tip="Use Case 3: SMS, RCS and WhatsApp expansion. AI scores existing paying customers for channel potential, builds org-specific use case and ROI model per account, and generates a personalised pitch. Zero new data needed.">
+    <div class="uc-body">
+      <div class="uc-title">Use case 3 — SMS, RCS &amp; WhatsApp expansion</div>
+      <div class="uc-detail">Score existing customers · Build org-specific use case + ROI per account · Personalised pitch per account</div>
+      <div class="uc-current">Currently: manual, reactive → Proactive expansion play from existing paying database</div>
+    </div>
+    <div class="uc-stat">
+      <div class="stat-label-top">upsell pipeline</div>
+      <div class="stat-num">at scale</div>
+      <div class="stat-label-bot">zero new data</div>
+    </div>
+  </div>
 
-<!-- UC2 Pipeline Analytics -->
-<g class="node" data-tip="Use Case 2: Pipeline analytics. Win characteristic modelling. Deal hot zones. Response time impact on close rate. Rep coaching signals surfaced weekly from first-party data.">
-  <rect x="40" y="382" width="580" height="100" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
-  <text font-family="-apple-system,sans-serif" font-size="14" font-weight="500" fill="#0C447C" x="64" y="408" dominant-baseline="central">Use case 2 — Pipeline analytics &amp; coaching</text>
-  <text font-family="-apple-system,sans-serif" font-size="12" fill="#185FA5" x="64" y="428" dominant-baseline="central">Win modelling · Deal hot zones · Response time impact · Rep performance patterns</text>
-  <text font-family="-apple-system,sans-serif" font-size="12" fill="#185FA5" x="64" y="446" dominant-baseline="central">Currently: ad hoc / rarely done → Ongoing, automated from first-party data</text>
-  <rect x="440" y="396" width="162" height="70" rx="8" fill="#185FA5" opacity="0.12" stroke="#185FA5" stroke-width="0.5"/>
-  <text font-family="-apple-system,sans-serif" font-size="11" fill="#0C447C" x="521" y="415" text-anchor="middle" dominant-baseline="central">coaching signals</text>
-  <text font-family="-apple-system,sans-serif" font-size="14" font-weight="500" fill="#0C447C" x="521" y="433" text-anchor="middle" dominant-baseline="central">surfaced weekly</text>
-  <text font-family="-apple-system,sans-serif" font-size="11" fill="#0C447C" x="521" y="451" text-anchor="middle" dominant-baseline="central">from every deal</text>
-</g>
+  <div class="arrow-connector">
+    <svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#854F0B" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#854F0B"/></svg>
+  </div>
 
-<line x1="330" y1="482" x2="330" y2="514" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+  <!-- UC4 -->
+  <div class="uc-card uc4" data-tip="Use Case 4: Cold outbound at scale. All 7 phases of the 100K account playbook automated — AI account tiering, LinkedIn warming, personalised 21-day sequences, real-time objection coaching, and win-based targeting.">
+    <div class="uc-body">
+      <div class="uc-title">Use case 4 — Cold outbound at scale</div>
+      <div class="uc-detail">AI account tiering · Automated warming · Personalised 21-day sequences · Real-time objection coaching</div>
+      <div class="uc-current">Based on 100K account playbook → All 7 phases powered by intelligence from UC1–3</div>
+    </div>
+    <div class="uc-stat">
+      <div class="stat-label-top">full playbook</div>
+      <div class="stat-num">any scale</div>
+      <div class="stat-label-bot">Tier 1–4 accounts</div>
+    </div>
+  </div>
 
-<!-- UC3 SMS/RCS/WhatsApp -->
-<g class="node" data-tip="Use Case 3: SMS, RCS &amp; WhatsApp expansion. AI scores existing paying customers for channel potential and builds an org-specific use case + ROI model for each account. Zero new data needed.">
-  <rect x="40" y="516" width="580" height="100" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
-  <text font-family="-apple-system,sans-serif" font-size="14" font-weight="500" fill="#633806" x="64" y="542" dominant-baseline="central">Use case 3 — SMS, RCS &amp; WhatsApp expansion</text>
-  <text font-family="-apple-system,sans-serif" font-size="12" fill="#854F0B" x="64" y="562" dominant-baseline="central">Score existing customers · Build org-specific use case + ROI per account · Personalised pitch per account</text>
-  <text font-family="-apple-system,sans-serif" font-size="12" fill="#854F0B" x="64" y="580" dominant-baseline="central">Currently: manual, reactive → Proactive expansion play from existing paying database</text>
-  <rect x="440" y="530" width="162" height="70" rx="8" fill="#854F0B" opacity="0.12" stroke="#854F0B" stroke-width="0.5"/>
-  <text font-family="-apple-system,sans-serif" font-size="11" fill="#633806" x="521" y="549" text-anchor="middle" dominant-baseline="central">upsell pipeline</text>
-  <text font-family="-apple-system,sans-serif" font-size="14" font-weight="500" fill="#633806" x="521" y="567" text-anchor="middle" dominant-baseline="central">created at scale</text>
-  <text font-family="-apple-system,sans-serif" font-size="11" fill="#633806" x="521" y="585" text-anchor="middle" dominant-baseline="central">zero new data</text>
-</g>
+  <div class="arrow-connector">
+    <svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#993C1D" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#993C1D"/></svg>
+  </div>
 
-<line x1="330" y1="616" x2="330" y2="648" stroke="#854F0B" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+  <!-- Global -->
+  <div class="global-bar">
+    <div class="global-title">Global scale — 100× EMEA</div>
+    <div class="global-sub">6,600+ hrs/week recovered · Equivalent to 165 additional FTEs of selling capacity</div>
+  </div>
 
-<!-- UC4 Cold Outbound -->
-<g class="node" data-tip="Use Case 4: Cold outbound at scale. All 7 phases of the 100K account playbook automated — account tiering, warming, personalised 21-day sequences, real-time objection coaching, and win-based targeting.">
-  <rect x="40" y="650" width="580" height="100" rx="10" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
-  <text font-family="-apple-system,sans-serif" font-size="14" font-weight="500" fill="#712B13" x="64" y="676" dominant-baseline="central">Use case 4 — Cold outbound at scale</text>
-  <text font-family="-apple-system,sans-serif" font-size="12" fill="#993C1D" x="64" y="696" dominant-baseline="central">AI account tiering · Automated warming · Personalised 21-day sequences · Real-time objection coaching</text>
-  <text font-family="-apple-system,sans-serif" font-size="12" fill="#993C1D" x="64" y="714" dominant-baseline="central">Based on 100K account playbook → All 7 phases powered by intelligence from UC1–3</text>
-  <rect x="440" y="664" width="162" height="70" rx="8" fill="#993C1D" opacity="0.12" stroke="#993C1D" stroke-width="0.5"/>
-  <text font-family="-apple-system,sans-serif" font-size="11" fill="#712B13" x="521" y="683" text-anchor="middle" dominant-baseline="central">full playbook</text>
-  <text font-family="-apple-system,sans-serif" font-size="14" font-weight="500" fill="#712B13" x="521" y="701" text-anchor="middle" dominant-baseline="central">at any scale</text>
-  <text font-family="-apple-system,sans-serif" font-size="11" fill="#712B13" x="521" y="719" text-anchor="middle" dominant-baseline="central">Tier 1–4 accounts</text>
-</g>
+  <div class="footer-note">
+    One access request unlocks all four use cases — read-only API credentials only<br>
+    MJ builds and runs all iterations independently · No IT or PD resource required beyond credential setup
+  </div>
 
-<line x1="330" y1="750" x2="330" y2="778" stroke="#993C1D" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
-
-<!-- Global Scale -->
-<rect x="40" y="780" width="580" height="62" rx="10" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="0.5"/>
-<text font-family="-apple-system,sans-serif" font-size="14" font-weight="500" fill="#3C3489" x="330" y="804" text-anchor="middle" dominant-baseline="central">Global scale — 100× EMEA</text>
-<text font-family="-apple-system,sans-serif" font-size="12" fill="#534AB7" x="330" y="824" text-anchor="middle" dominant-baseline="central">6,600+ hrs/week recovered · Equivalent to 165 additional FTEs of selling capacity</text>
-
-<!-- Footer note -->
-<text font-family="-apple-system,sans-serif" font-size="11" fill="#888" x="330" y="866" text-anchor="middle">One access request unlocks all four use cases — read-only API credentials only</text>
-<text font-family="-apple-system,sans-serif" font-size="11" fill="#888" x="330" y="884" text-anchor="middle">MJ builds and runs all iterations independently · No IT or PD resource required beyond credential setup</text>
-</svg>
+</div>
 
 <div class="legend">
-  <div class="legend-item"><div class="legend-dot" style="background:#888780"></div> Data sources (read-only)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#888780"></div> Data sources</div>
   <div class="legend-item"><div class="legend-dot" style="background:#7F77DD"></div> Claude engine</div>
   <div class="legend-item"><div class="legend-dot" style="background:#1D9E75"></div> UC1 Inbound</div>
   <div class="legend-item"><div class="legend-dot" style="background:#378ADD"></div> UC2 Analytics</div>
@@ -151,19 +215,11 @@
 </div>
 
 <script>
-  const tooltip = document.getElementById('tooltip');
-  document.querySelectorAll('.node[data-tip]').forEach(el => {
-    el.addEventListener('mouseenter', e => {
-      tooltip.textContent = el.dataset.tip;
-      tooltip.style.opacity = '1';
-    });
-    el.addEventListener('mousemove', e => {
-      tooltip.style.left = (e.pageX + 12) + 'px';
-      tooltip.style.top = (e.pageY - 10) + 'px';
-    });
-    el.addEventListener('mouseleave', () => {
-      tooltip.style.opacity = '0';
-    });
+  const tip = document.getElementById('tooltip');
+  document.querySelectorAll('[data-tip]').forEach(el => {
+    el.addEventListener('mouseenter', e => { tip.textContent = el.dataset.tip; tip.style.opacity = '1'; });
+    el.addEventListener('mousemove', e => { tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY - 10) + 'px'; });
+    el.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
   });
 </script>
 </body>
