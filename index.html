@@ -8,22 +8,18 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #111; padding: 2rem 1.5rem; max-width: 800px; margin: 0 auto; }
   .meta { font-size: 12px; color: #888; margin-bottom: 1.5rem; }
-
   .sources { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 0; }
   .source-card { background: #F1EFE8; border: 0.5px solid #B4B2A9; border-radius: 8px; padding: 10px 12px; text-align: center; cursor: pointer; transition: opacity 0.15s; }
   .source-card:hover { opacity: 0.8; }
   .source-title { font-size: 13px; font-weight: 500; color: #444441; }
   .source-sub { font-size: 11px; color: #5F5E5A; margin-top: 2px; }
-
   .connector { display: flex; flex-direction: column; align-items: center; padding: 6px 0; gap: 2px; }
   .conn-label { font-size: 11px; color: #aaa; }
   .arrow-down { width: 1px; height: 20px; background: #ccc; position: relative; }
   .arrow-down::after { content: ''; position: absolute; bottom: -5px; left: -4px; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid #ccc; }
-
   .claude-box { background: #EEEDFE; border: 0.5px solid #AFA9EC; border-radius: 10px; padding: 14px 20px; text-align: center; margin-bottom: 0; }
   .claude-title { font-size: 15px; font-weight: 500; color: #3C3489; }
   .claude-sub { font-size: 12px; color: #534AB7; margin-top: 3px; }
-
   .uc-card { border-radius: 10px; padding: 18px 20px; margin-bottom: 0; cursor: pointer; transition: opacity 0.15s; display: flex; gap: 16px; align-items: stretch; }
   .uc-card:hover { opacity: 0.92; }
   .uc-body { flex: 1; min-width: 0; }
@@ -34,81 +30,46 @@
   .stat-label-top { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
   .stat-num { font-size: 22px; font-weight: 500; line-height: 1.1; }
   .stat-label-bot { font-size: 10px; opacity: 0.7; margin-top: 2px; }
-
   .uc1 { background: #E1F5EE; border: 0.5px solid #0F6E56; }
-  .uc1 .uc-title { color: #085041; }
-  .uc1 .uc-detail { color: #0F6E56; }
+  .uc1 .uc-title { color: #085041; } .uc1 .uc-detail { color: #0F6E56; }
   .uc1 .uc-stat { background: rgba(8,80,65,0.12); border: 0.5px solid rgba(8,80,65,0.2); color: #085041; }
-
   .uc2 { background: #E6F1FB; border: 0.5px solid #185FA5; }
-  .uc2 .uc-title { color: #0C447C; }
-  .uc2 .uc-detail { color: #185FA5; }
+  .uc2 .uc-title { color: #0C447C; } .uc2 .uc-detail { color: #185FA5; }
   .uc2 .uc-stat { background: rgba(24,95,165,0.1); border: 0.5px solid rgba(24,95,165,0.2); color: #0C447C; }
-
   .uc3 { background: #FAEEDA; border: 0.5px solid #854F0B; }
-  .uc3 .uc-title { color: #633806; }
-  .uc3 .uc-detail { color: #854F0B; }
+  .uc3 .uc-title { color: #633806; } .uc3 .uc-detail { color: #854F0B; }
   .uc3 .uc-stat { background: rgba(133,79,11,0.1); border: 0.5px solid rgba(133,79,11,0.2); color: #633806; }
-
   .uc4 { background: #FAECE7; border: 0.5px solid #993C1D; }
-  .uc4 .uc-title { color: #712B13; }
-  .uc4 .uc-detail { color: #993C1D; }
+  .uc4 .uc-title { color: #712B13; } .uc4 .uc-detail { color: #993C1D; }
   .uc4 .uc-stat { background: rgba(153,60,29,0.1); border: 0.5px solid rgba(153,60,29,0.2); color: #712B13; }
-
   .global-bar { background: #EEEDFE; border: 0.5px solid #AFA9EC; border-radius: 10px; padding: 16px 20px; text-align: center; }
   .global-title { font-size: 14px; font-weight: 500; color: #3C3489; margin-bottom: 4px; }
   .global-sub { font-size: 12px; color: #534AB7; }
-
   .footer-note { font-size: 11px; color: #aaa; text-align: center; padding-top: 6px; line-height: 1.6; }
-
   .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 1rem; font-size: 11px; color: #666; justify-content: center; }
   .legend-item { display: flex; align-items: center; gap: 5px; }
   .legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
-
   .tooltip { position: fixed; background: #1a1a1a; color: #fff; font-size: 12px; padding: 8px 12px; border-radius: 8px; max-width: 280px; line-height: 1.5; pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 100; }
-
   .flow { display: flex; flex-direction: column; gap: 8px; }
   .arrow-connector { display: flex; justify-content: center; padding: 2px 0; }
-  .arrow-connector svg { display: block; }
-
-  @media print {
-    .tooltip { display: none; }
-    body { padding: 1rem; }
-  }
 </style>
 </head>
 <body>
 
 <p class="meta">AI Sales Automation Vision · Miriam John (MJ) · miriam_john@intuit.com · Intuit Mailchimp · March 2026</p>
-
 <div id="tooltip" class="tooltip"></div>
 
 <div class="flow">
 
   <!-- Data sources -->
   <div class="sources">
-    <div class="source-card" data-tip="Gong — read-only API. Pulls call transcripts for proposal drafting, follow-up emails, and win/loss analysis.">
-      <div class="source-title">Gong</div>
-      <div class="source-sub">Call transcripts</div>
-    </div>
-    <div class="source-card" data-tip="Zoom — read-only OAuth. Pulls recording transcripts where Gong isn't used, ensuring full call coverage.">
-      <div class="source-title">Zoom</div>
-      <div class="source-sub">Recording transcripts</div>
-    </div>
-    <div class="source-card" data-tip="Salesforce — read-only Connected App. Pulls opportunities, accounts, deal stages, and closed-won data.">
-      <div class="source-title">Salesforce</div>
-      <div class="source-sub">Deals &amp; accounts</div>
-    </div>
-    <div class="source-card" data-tip="Gmail — existing integration. Combines email threads with call transcripts for richer follow-up drafting.">
-      <div class="source-title">Gmail</div>
-      <div class="source-sub">Email threads</div>
-    </div>
+    <div class="source-card" data-tip="Gong — read-only API. Pulls call transcripts for proposal drafting, follow-up emails, and win/loss analysis."><div class="source-title">Gong</div><div class="source-sub">Call transcripts</div></div>
+    <div class="source-card" data-tip="Zoom — read-only OAuth. Pulls recording transcripts ensuring full call coverage."><div class="source-title">Zoom</div><div class="source-sub">Recording transcripts</div></div>
+    <div class="source-card" data-tip="Salesforce — read-only Connected App. Pulls opportunities, accounts, deal stages, and closed-won data."><div class="source-title">Salesforce</div><div class="source-sub">Deals &amp; accounts</div></div>
+    <div class="source-card" data-tip="Gmail — existing integration. Combines email threads with call transcripts for richer follow-up drafting."><div class="source-title">Gmail</div><div class="source-sub">Email threads</div></div>
   </div>
 
-  <div class="connector">
-    <div class="conn-label">read-only API access</div>
-    <svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#ccc" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#ccc"/></svg>
-  </div>
+  <div class="connector"><div class="conn-label">read-only API access</div><svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#ccc" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#ccc"/></svg></div>
 
   <!-- Claude engine -->
   <div class="claude-box" data-tip="Claude AI engine runs entirely on MJ's laptop. No new servers, no new data storage. All data stays within Intuit-approved systems.">
@@ -116,86 +77,60 @@
     <div class="claude-sub">MJ's laptop — no new infrastructure</div>
   </div>
 
-  <div class="arrow-connector">
-    <svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#534AB7" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#534AB7"/></svg>
-  </div>
+  <div class="arrow-connector"><svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#534AB7" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#534AB7"/></svg></div>
 
   <!-- UC1 -->
-  <div class="uc-card uc1" data-tip="Use Case 1: Full inbound deal cycle automation. Follow-ups drafted in under 2 min from Gong transcripts. Proposals in under 5 min. Meeting prep auto-briefed from prior calls and emails. CRM activity auto-logged.">
+  <div class="uc-card uc1" data-tip="Use Case 1: Full inbound deal cycle. Follow-ups in under 2 min from Gong transcripts. Proposals in under 5 min. Meeting prep auto-briefed. CRM activity auto-logged.">
     <div class="uc-body">
       <div class="uc-title">Use case 1 — Inbound deal cycle</div>
       <div class="uc-detail">Follow-up emails &lt;2 min · Proposals &lt;5 min · Meeting prep auto-briefed · CRM logging automated</div>
       <div class="uc-current">Currently: 2–4 hrs/proposal + 30–45 min/follow-up → Under 5 min total per deal</div>
     </div>
-    <div class="uc-stat">
-      <div class="stat-label-top">EMEA · 6 reps</div>
-      <div class="stat-num">66 hrs</div>
-      <div class="stat-label-bot">recovered per week</div>
-    </div>
+    <div class="uc-stat"><div class="stat-label-top">EMEA · 6 reps</div><div class="stat-num">66 hrs</div><div class="stat-label-bot">recovered per week</div></div>
   </div>
 
-  <div class="arrow-connector">
-    <svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#085041" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#085041"/></svg>
-  </div>
+  <div class="arrow-connector"><svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#085041" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#085041"/></svg></div>
 
   <!-- UC2 -->
-  <div class="uc-card uc2" data-tip="Use Case 2: Pipeline analytics and coaching. Win characteristic modelling from Salesforce data. Deal hot zones by stage and timing. Response time impact on close rate. Rep coaching signals surfaced weekly.">
+  <div class="uc-card uc2" data-tip="Use Case 2: Pipeline analytics and coaching. Win characteristic modelling. Deal hot zones. Response time impact on close rate. Rep coaching signals surfaced weekly from first-party data.">
     <div class="uc-body">
       <div class="uc-title">Use case 2 — Pipeline analytics &amp; coaching</div>
       <div class="uc-detail">Win modelling · Deal hot zones · Response time impact · Rep performance patterns</div>
       <div class="uc-current">Currently: ad hoc / rarely done → Ongoing, automated from first-party data</div>
     </div>
-    <div class="uc-stat">
-      <div class="stat-label-top">coaching signals</div>
-      <div class="stat-num">weekly</div>
-      <div class="stat-label-bot">from every deal</div>
-    </div>
+    <div class="uc-stat"><div class="stat-label-top">coaching signals</div><div class="stat-num">weekly</div><div class="stat-label-bot">from every deal</div></div>
   </div>
 
-  <div class="arrow-connector">
-    <svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#185FA5" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#185FA5"/></svg>
-  </div>
+  <div class="arrow-connector"><svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#185FA5" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#185FA5"/></svg></div>
 
   <!-- UC3 -->
-  <div class="uc-card uc3" data-tip="Use Case 3: SMS, RCS and WhatsApp expansion. AI scores existing paying customers for channel potential, builds org-specific use case and ROI model per account, and generates a personalised pitch. Zero new data needed.">
+  <div class="uc-card uc3" data-tip="Use Case 3: SMS, RCS and WhatsApp expansion. AI scores existing paying customers for channel potential, builds org-specific use case and ROI model per account. Zero new data needed.">
     <div class="uc-body">
       <div class="uc-title">Use case 3 — SMS, RCS &amp; WhatsApp expansion</div>
       <div class="uc-detail">Score existing customers · Build org-specific use case + ROI per account · Personalised pitch per account</div>
       <div class="uc-current">Currently: manual, reactive → Proactive expansion play from existing paying database</div>
     </div>
-    <div class="uc-stat">
-      <div class="stat-label-top">upsell pipeline</div>
-      <div class="stat-num">at scale</div>
-      <div class="stat-label-bot">zero new data</div>
-    </div>
+    <div class="uc-stat"><div class="stat-label-top">upsell pipeline</div><div class="stat-num">at scale</div><div class="stat-label-bot">zero new data</div></div>
   </div>
 
-  <div class="arrow-connector">
-    <svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#854F0B" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#854F0B"/></svg>
-  </div>
+  <div class="arrow-connector"><svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#854F0B" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#854F0B"/></svg></div>
 
   <!-- UC4 -->
-  <div class="uc-card uc4" data-tip="Use Case 4: Cold outbound at scale. All 7 phases of the 100K account playbook automated — AI account tiering, LinkedIn warming, personalised 21-day sequences, real-time objection coaching, and win-based targeting.">
+  <div class="uc-card uc4" data-tip="Use Case 4: Cold outbound at scale. All 7 phases of the 100K account playbook automated — AI account tiering, LinkedIn warming, personalised 21-day sequences, real-time objection coaching.">
     <div class="uc-body">
       <div class="uc-title">Use case 4 — Cold outbound at scale</div>
       <div class="uc-detail">AI account tiering · Automated warming · Personalised 21-day sequences · Real-time objection coaching</div>
       <div class="uc-current">Based on 100K account playbook → All 7 phases powered by intelligence from UC1–3</div>
     </div>
-    <div class="uc-stat">
-      <div class="stat-label-top">full playbook</div>
-      <div class="stat-num">any scale</div>
-      <div class="stat-label-bot">Tier 1–4 accounts</div>
-    </div>
+    <div class="uc-stat"><div class="stat-label-top">full playbook</div><div class="stat-num">any scale</div><div class="stat-label-bot">Tier 1–4 accounts</div></div>
   </div>
 
-  <div class="arrow-connector">
-    <svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#993C1D" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#993C1D"/></svg>
-  </div>
+  <div class="arrow-connector"><svg width="2" height="28"><line x1="1" y1="0" x2="1" y2="22" stroke="#993C1D" stroke-width="1.5"/><polygon points="1,28 -3,20 5,20" fill="#993C1D"/></svg></div>
 
-  <!-- Global -->
+  <!-- Global scale — CORRECTED NUMBERS -->
   <div class="global-bar">
-    <div class="global-title">Global scale — 100× EMEA</div>
-    <div class="global-sub">6,600+ hrs/week recovered · Equivalent to 165 additional FTEs of selling capacity</div>
+    <div class="global-title">Global scale — 400 reps (100 internal + 300 contractors)</div>
+    <div class="global-sub">4,400+ hrs/week recovered · Equivalent to 110 additional FTEs of selling capacity</div>
   </div>
 
   <div class="footer-note">
@@ -215,12 +150,12 @@
 </div>
 
 <script>
-  const tip = document.getElementById('tooltip');
-  document.querySelectorAll('[data-tip]').forEach(el => {
-    el.addEventListener('mouseenter', e => { tip.textContent = el.dataset.tip; tip.style.opacity = '1'; });
-    el.addEventListener('mousemove', e => { tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY - 10) + 'px'; });
-    el.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
-  });
+const tip = document.getElementById('tooltip');
+document.querySelectorAll('[data-tip]').forEach(el => {
+  el.addEventListener('mouseenter', e => { tip.textContent = el.dataset.tip; tip.style.opacity = '1'; });
+  el.addEventListener('mousemove', e => { tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY - 10) + 'px'; });
+  el.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
+});
 </script>
 </body>
 </html>
